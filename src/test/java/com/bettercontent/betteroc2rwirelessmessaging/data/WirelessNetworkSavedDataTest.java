@@ -240,6 +240,24 @@ final class WirelessNetworkSavedDataTest {
         for(int i=0;i<WirelessNetworkSavedData.MAX_MATCHED_TOPICS+2;i++)broker.publish(String.format("group-%02d",i),"x");
         assertEquals(WirelessNetworkSavedData.MAX_MATCHED_TOPICS,broker.pollMatch("group-*","reader",1).size());
     }
+    @Test void multipleConsumerOffsetsSurviveReloadWithoutReplayingMessages(){
+        for (int consumers : new int[]{8, 16, 32}) {
+            var isolated = new WirelessNetworkSavedData();
+            isolated.publish("shared", "before-reload");
+            for (int i = 0; i < consumers; i++) {
+                assertEquals(List.of("before-reload"), isolated.poll("shared", "consumer-" + i, 1));
+            }
+            var restored = WirelessNetworkSavedData.load(isolated.save(new net.minecraft.nbt.CompoundTag()));
+            for (int i = 0; i < consumers; i++) {
+                assertTrue(restored.poll("shared", "consumer-" + i, 1).isEmpty());
+            }
+            restored.publish("shared", "after-reload");
+            for (int i = 0; i < consumers; i++) {
+                assertEquals(List.of("after-reload"), restored.poll("shared", "consumer-" + i, 1));
+            }
+            assertEquals(2, restored.topicDepth("shared"));
+        }
+    }
     @Test void savedDimensionCannotBeReadAsAnotherDimension(){
         broker.publish("local","message");
         var tag=broker.save(new net.minecraft.nbt.CompoundTag());
