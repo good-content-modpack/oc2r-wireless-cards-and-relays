@@ -1,4 +1,4 @@
-# Wireless messaging: playtest qualification inventory (source only)
+# OC2R: Wireless Cards & Relays — playtest qualification inventory (source only)
 
 **Status:** authoring inventory, not a pass or proof of the shipped build. Build 69 is the selected candidate *reference*, not authorization to execute it. This checkout has not been compared against that staged binary; verify its provenance and exact mod JAR before attributing any behavior to the candidate. The friends' Lineage world has not begun. No tests, builds, native worlds, or client sessions were run for this inventory; execution requires the applicable human approval and subsequent review of all suite authoring.
 
