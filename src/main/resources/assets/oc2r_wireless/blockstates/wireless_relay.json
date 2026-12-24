@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "oc2r_wireless:block/wireless_relay"
+    }
+  }
+}

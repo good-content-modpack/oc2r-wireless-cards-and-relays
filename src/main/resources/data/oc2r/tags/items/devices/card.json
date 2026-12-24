@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "better_oc2r_wireless_messaging:wireless_card"
+    "oc2r_wireless:wireless_card"
   ]
 }

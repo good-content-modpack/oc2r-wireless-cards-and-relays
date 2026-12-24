@@ -12,7 +12,7 @@ group = project.mod_group_id
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 base {
-    archivesName = 'better-oc2r-wireless-messaging'
+    archivesName = 'oc2r-wireless-cards-and-relays'
 }
 
 repositories {
@@ -99,7 +99,7 @@ jacocoTestReport {
     }
     classDirectories.setFrom(
         files(classDirectories.files.collect {
-            fileTree(dir: it, include: ['com/bettercontent/betteroc2rwirelessmessaging/data/**'])
+            fileTree(dir: it, include: ['com/goodcontent/oc2rwireless/data/**'])
         })
     )
 }
@@ -108,7 +108,7 @@ jacocoTestCoverageVerification {
     dependsOn test
     classDirectories.setFrom(
         files(classDirectories.files.collect {
-            fileTree(dir: it, include: ['com/bettercontent/betteroc2rwirelessmessaging/data/**'])
+            fileTree(dir: it, include: ['com/goodcontent/oc2rwireless/data/**'])
         })
     )
     violationRules {
@@ -152,7 +152,7 @@ tasks.register('verifyRuntimeJarContents') {
         if (!artifact.isFile()) throw new GradleException("Missing staged runtime JAR: ${artifact}")
         new java.util.jar.JarFile(artifact).withCloseable { jar ->
             ['META-INF/mods.toml', 'pack.mcmeta',
-             'com/bettercontent/betteroc2rwirelessmessaging/data/WirelessNetworkSavedData.class'].each { entry ->
+             'com/goodcontent/oc2rwireless/data/WirelessNetworkSavedData.class'].each { entry ->
                 if (jar.getJarEntry(entry) == null) {
                     throw new GradleException("Runtime JAR is missing ${entry}")
                 }
@@ -165,11 +165,11 @@ jar {
     manifest {
         attributes([
                 'Specification-Title': project.mod_name,
-                'Specification-Vendor': 'better_oc2r_wireless_messaging authors',
+                'Specification-Vendor': 'oc2r_wireless authors',
                 'Specification-Version': '1',
                 'Implementation-Title': project.name,
                 'Implementation-Version': project.version,
-                'Implementation-Vendor': 'better_oc2r_wireless_messaging'
+                'Implementation-Vendor': 'oc2r_wireless'
         ])
     }
     finalizedBy 'reobfJar'

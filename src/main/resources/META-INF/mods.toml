@@ -4,7 +4,7 @@ license="AGPL-3.0-or-later"
 issueTrackerURL="https://github.com/good-content-modpack/oc2r-wireless-cards-and-relays/issues"
 displayURL="https://github.com/good-content-modpack/oc2r-wireless-cards-and-relays"
 logoFile=""
-authors="better_oc2r_wireless_messaging"
+authors="oc2r_wireless"
 credits=""
 displayName="${mod_name}"
 version="${mod_version}"
@@ -15,23 +15,23 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 description="A Forge 1.20.1 mod scaffold."
-authors="better_oc2r_wireless_messaging"
+authors="oc2r_wireless"
 
-[[dependencies.better_oc2r_wireless_messaging]]
+[[dependencies.oc2r_wireless]]
 modId="minecraft"
 mandatory=true
 versionRange="[${mc_version},)"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.better_oc2r_wireless_messaging]]
+[[dependencies.oc2r_wireless]]
 modId="forge"
 mandatory=true
 versionRange="[${forge_version},)"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.better_oc2r_wireless_messaging]]
+[[dependencies.oc2r_wireless]]
 modId="oc2r"
 mandatory=true
 versionRange="[2.1.0,)"
